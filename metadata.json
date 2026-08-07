@@ -1,0 +1,6 @@
+{
+  "name": "今日水印相机 UI 模拟器",
+  "description": "高度还原今日水印相机界面，支持自定义时间、日期、天气、地点与考勤/工程标语，提供现场拍照与图片导出功能。",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
