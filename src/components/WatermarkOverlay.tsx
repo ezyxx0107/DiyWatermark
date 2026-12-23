@@ -53,7 +53,7 @@ export const WatermarkOverlay: React.FC<WatermarkOverlayProps> = ({ data }) => {
               className="font-medium text-white/95 whitespace-nowrap"
               style={{ fontSize: `${2.5 * sizeMult}cqw`, marginTop: `${0.2 * sizeMult}cqw` }}
             >
-              {data.dayOfWeek || '星期六'} {data.weather || '晴'} {formatTemperature(data.temperature) || '31℃'}
+              {data.dayOfWeek || '星期六'} {data.weather || '晴'} {formatTemperature(data.temperature) || '10℃'}
             </div>
           </div>
         </div>

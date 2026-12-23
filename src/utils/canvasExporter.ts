@@ -347,7 +347,7 @@ function drawWatermarkOnCtx(
   const dateText = itemData.date || '2026-07-25';
   const dateFontSize = Math.round(3.2 * unit * sizeMult);
 
-  const dayWeatherText = `${itemData.dayOfWeek || '星期六'} ${itemData.weather || '晴'} ${formatTemperature(itemData.temperature) || '31℃'}`;
+  const dayWeatherText = `${itemData.dayOfWeek || '星期六'} ${itemData.weather || '晴'} ${formatTemperature(itemData.temperature) || '10℃'}`;
   const dayWeatherFontSize = Math.round(2.5 * unit * sizeMult);
 
   ctx.font = `700 ${dateFontSize}px system-ui, -apple-system, sans-serif`;

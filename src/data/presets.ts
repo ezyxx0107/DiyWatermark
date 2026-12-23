@@ -27,7 +27,7 @@ export const PRESET_TEMPLATES: PresetTemplate[] = [
       cityDistrict: '上海市徐汇区',
       placeName: '徐汇梅陇商业中心',
       weather: '晴',
-      temperature: '31',
+      temperature: '10',
     }
   },
   {

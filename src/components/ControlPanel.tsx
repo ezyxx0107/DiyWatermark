@@ -231,7 +231,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                     inputMode="numeric"
                     value={String(data.temperature || '').replace(/[℃°C\s]/g, '')}
                     onChange={(e) => updateField('temperature', e.target.value.replace(/[℃°C\s]/g, ''))}
-                    placeholder="31"
+                    placeholder="10"
                     className="w-full pl-3 pr-8 py-2 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl text-sm font-semibold text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-amber-500 outline-none"
                   />
                   <span className="absolute right-3 text-sm font-bold text-zinc-400 dark:text-zinc-500 pointer-events-none select-none">
