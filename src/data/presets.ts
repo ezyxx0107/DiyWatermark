@@ -149,6 +149,35 @@ export interface QuickCollagePreset {
   badgeColor: string;
   sloganText: string;
   images: string[];
+  defaultTime?: string;
+  sundayDefaultTime?: string;
+  timeIntervalMinutes?: number;
+}
+
+export function getQuickCollageSchedule(
+  preset: QuickCollagePreset,
+  dateStr?: string
+): { defaultTime?: string; timeIntervalMinutes?: number } {
+  let day = new Date().getDay();
+  if (dateStr) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+    if (match) {
+      const localDate = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+      if (!isNaN(localDate.getTime())) {
+        day = localDate.getDay();
+      }
+    } else {
+      const parsed = new Date(dateStr);
+      if (!isNaN(parsed.getTime())) {
+        day = parsed.getDay();
+      }
+    }
+  }
+  const isSunday = day === 0;
+  return {
+    defaultTime: isSunday && preset.sundayDefaultTime ? preset.sundayDefaultTime : preset.defaultTime,
+    timeIntervalMinutes: preset.timeIntervalMinutes,
+  };
 }
 
 export function createSceneSvgDataUrl(title: string, subtitle: string, detail: string, c1: string, c2: string, idx: number, total: number): string {
@@ -308,15 +337,41 @@ export const QUICK_COLLAGE_PRESETS: QuickCollagePreset[] = [
     badgeText: '咖啡机清洁检查',
     badgeColor: '#F5A623',
     sloganText: '设备保养 管道清洗 卫生达标',
+    defaultTime: '20:02',
+    sundayDefaultTime: '20:00',
+    timeIntervalMinutes: 2,
     images: [
       '/assets/cm/IMG_0971.JPG',
       '/assets/cm/IMG_0972.JPG',
+      '/assets/cm2/65_1798003205.JPG',
+      '/assets/cm/73_1798003255.JPG',
       '/assets/cm/IMG_0973.JPG',
       '/assets/cm/IMG_0974.JPG',
       '/assets/cm/IMG_0975.JPG',
       '/assets/cm/IMG_0977.JPG',
       '/assets/cm/IMG_0978.JPG',
       '/assets/cm/IMG_0980.JPG',
+    ],
+  },
+  {
+    id: 'cm2',
+    name: '咖啡机2',
+    description: '咖啡机设备与日常清洁归位检查 (组2)',
+    icon: 'Coffee',
+    badgeText: '咖啡机清洁检查',
+    badgeColor: '#F5A623',
+    sloganText: '设备保养 管道清洗 卫生达标',
+    defaultTime: '21:00',
+    sundayDefaultTime: '20:00',
+    timeIntervalMinutes: 2,
+    images: [
+      '/assets/cm2/66_1798003205.JPG',
+      '/assets/cm2/67_1798003205.JPG',
+      '/assets/cm2/68_1798003251.JPG',
+      '/assets/cm2/69_1798003252.JPG',
+      '/assets/cm2/70_1798003253.JPG',
+      '/assets/cm2/71_1798003253.JPG',
+      '/assets/cm2/72_1798003254.JPG',
     ],
   },
   {
@@ -327,12 +382,10 @@ export const QUICK_COLLAGE_PRESETS: QuickCollagePreset[] = [
     badgeText: '预打烊准备',
     badgeColor: '#3B82F6',
     sloganText: '物料清点 桌面清理 设施归位',
+    defaultTime: '10:48',
+    timeIntervalMinutes: 5,
     images: [
-      '/assets/ydy-t/IMG_0991.JPG',
-      '/assets/ydy-t/IMG_0992.JPG',
-      '/assets/ydy-t/IMG_0993.JPG',
-      '/assets/ydy-t/IMG_0994.JPG',
-      '/assets/ydy-t/IMG_0995.JPG',
+      '/assets/ydy-t/IMG_2329.JPG',
       '/assets/ydy-t/IMG_0997.JPG',
     ],
   },
@@ -344,6 +397,8 @@ export const QUICK_COLLAGE_PRESETS: QuickCollagePreset[] = [
     badgeText: '预打烊检查',
     badgeColor: '#10B981',
     sloganText: '地面冲洗 垃圾清理 卫生合格',
+    defaultTime: '09:58',
+    timeIntervalMinutes: 7,
     images: [
       '/assets/ydy-b/IMG_0998.JPG',
       '/assets/ydy-b/IMG_0999.JPG',
@@ -357,6 +412,8 @@ export const QUICK_COLLAGE_PRESETS: QuickCollagePreset[] = [
     badgeText: '晚打烊离店检查',
     badgeColor: '#8B5CF6',
     sloganText: '电源关闭 水阀锁紧 门窗巡查',
+    defaultTime: '21:05',
+    timeIntervalMinutes: 3,
     images: [
       '/assets/night3/IMG_0981.JPG',
       '/assets/night3/IMG_0984.JPG',

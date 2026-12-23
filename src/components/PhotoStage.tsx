@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { WatermarkData } from '../types';
 import { WatermarkOverlay } from './WatermarkOverlay';
-import { generateAntiFakeCode, getDayOfWeekChinese, QUICK_COLLAGE_PRESETS, QuickCollagePreset } from '../data/presets';
+import { generateAntiFakeCode, getDayOfWeekChinese, getQuickCollageSchedule, QUICK_COLLAGE_PRESETS, QuickCollagePreset } from '../data/presets';
 import { renderWatermarkCanvas } from '../utils/canvasExporter';
 import { Upload, Camera, Download, RefreshCw, Check, Trash2, Plus, Grid2X2, Image as ImageIcon, X, ExternalLink, Share2, RotateCcw, Sparkles, Coffee, Sun, Sunset, Moon } from 'lucide-react';
 import html2canvas from 'html2canvas';
@@ -173,12 +173,17 @@ export const PhotoStage: React.FC<PhotoStageProps> = ({
       }
 
       if (onDataChange) {
+        const schedule = getQuickCollageSchedule(preset, data.date);
         onDataChange({
           ...data,
           antiFakeCode: newMainCode,
           badgeText: preset.badgeText || data.badgeText,
           badgeColor: preset.badgeColor || data.badgeColor,
           sloganText: preset.sloganText || data.sloganText,
+          ...(schedule.defaultTime ? { time: schedule.defaultTime, isRealtime: false } : {}),
+          ...(schedule.timeIntervalMinutes !== undefined
+            ? { timeIntervalMinutes: schedule.timeIntervalMinutes }
+            : {}),
         });
       }
     } catch (err) {
@@ -490,6 +495,7 @@ export const PhotoStage: React.FC<PhotoStageProps> = ({
               <option value={2}>+2 分钟/张</option>
               <option value={3}>+3 分钟/张</option>
               <option value={5}>+5 分钟/张</option>
+              <option value={7}>+7 分钟/张</option>
               <option value={10}>+10 分钟/张</option>
               <option value={15}>+15 分钟/张</option>
               <option value={30}>+30 分钟/张</option>
@@ -734,6 +740,7 @@ export const PhotoStage: React.FC<PhotoStageProps> = ({
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 flex items-center gap-1.5">
                       {preset.id === 'cm' && <Coffee className="w-4 h-4 text-amber-500" />}
+                      {preset.id === 'cm2' && <Coffee className="w-4 h-4 text-orange-500" />}
                       {preset.id === 'ydy-t' && <Sun className="w-4 h-4 text-blue-500" />}
                       {preset.id === 'ydy-b' && <Sunset className="w-4 h-4 text-emerald-500" />}
                       {preset.id === 'night3' && <Moon className="w-4 h-4 text-purple-500" />}

@@ -181,6 +181,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 <option value={2}>每张递增 +2 分钟</option>
                 <option value={3}>每张递增 +3 分钟</option>
                 <option value={5}>每张递增 +5 分钟</option>
+                <option value={7}>每张递增 +7 分钟</option>
                 <option value={10}>每张递增 +10 分钟</option>
                 <option value={15}>每张递增 +15 分钟</option>
                 <option value={30}>每张递增 +30 分钟</option>
@@ -410,6 +411,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 flex items-center gap-1">
                         {preset.id === 'cm' && <Coffee className="w-3.5 h-3.5 text-amber-500" />}
+                        {preset.id === 'cm2' && <Coffee className="w-3.5 h-3.5 text-orange-500" />}
                         {preset.id === 'ydy-t' && <Sun className="w-3.5 h-3.5 text-blue-500" />}
                         {preset.id === 'ydy-b' && <Sunset className="w-3.5 h-3.5 text-emerald-500" />}
                         {preset.id === 'night3' && <Moon className="w-3.5 h-3.5 text-purple-500" />}
